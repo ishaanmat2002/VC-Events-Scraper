@@ -1,0 +1,22 @@
+name: VC Event Radar
+
+on:
+  schedule:
+    - cron: '0 4 * * 1,4'   # Mon & Thu, 9:30 AM IST
+  workflow_dispatch:          # lets you trigger manually from GitHub UI
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - run: pip install google-generativeai
+      - run: python vc_event_scraper_gemini.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          SENDER_PASSWORD: ${{ secrets.SENDER_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
