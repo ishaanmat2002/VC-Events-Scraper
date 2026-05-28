@@ -67,7 +67,7 @@ def scrape_events():
 
     # Gemini 1.5 Pro with Google Search grounding
     model = genai.GenerativeModel(
-        model_name="gemini-2.0-flash",
+        model_name="gemini-2.5-flash",
         tools=[{"google_search_retrieval": {}}]
     )
 
