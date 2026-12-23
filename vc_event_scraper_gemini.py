@@ -17,12 +17,12 @@ from pathlib import Path
 # ─────────────────────────────────────────────
 # CONFIGURE THESE
 # ─────────────────────────────────────────────
-GEMINI_API_KEY  = os.environ.get("GEMINI_API_KEY", "YOUR_GEMINI_API_KEY")
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 
 # Gmail App Password (Gmail → Settings → Security → 2FA → App Passwords)
-SENDER_EMAIL    = "your_gmail@gmail.com"
-SENDER_PASSWORD = "your_16char_app_password"
-RECIPIENT_EMAIL = "ishaan@youremail.com"
+SENDER_EMAIL = os.environ.get("SENDER_EMAIL", "")
+SENDER_PASSWORD = os.environ.get("SENDER_PASSWORD", "")
+RECIPIENT_EMAIL = os.environ.get("RECIPIENT_EMAIL", "")
 
 URGENCY_DAYS = 5
 STATE_FILE   = Path(__file__).parent / "seen_events.json"
@@ -249,7 +249,7 @@ def build_email(new_events, urgent_events):
 
 
 def send_email(subject, html):
-    if SENDER_EMAIL == "your_gmail@gmail.com":
+    if not SENDER_EMAIL or not GEMINI_API_KEY:
         print("\n⚠️  Email not configured — printing digest:\n")
         import re
         plain = re.sub('<[^<]+?>', '', html)
